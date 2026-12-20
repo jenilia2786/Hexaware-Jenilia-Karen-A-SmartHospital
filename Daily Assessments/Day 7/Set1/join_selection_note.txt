@@ -1,0 +1,84 @@
+DAY 7 - SET 1 - LOGISTICS SHIPMENT ANALYSIS
+
+1. JOIN TYPES USED
+
+Query 1 - INNER JOIN
+Used to display shipments that have matching carrier details.
+
+Query 2 - LEFT JOIN
+Used to display all hubs, including hubs that do not have outbound shipments.
+
+Query 3 - SELF JOIN
+Used to connect the employees table with itself to display each employee and their supervisor.
+
+Query 4 - INNER JOIN
+Used to combine shipment, customer and carrier details where matching records are available.
+
+Query 5 - LEFT JOIN
+Used to display all hubs and their outbound shipments, even if a hub has no shipments.
+
+Query 6 - FULL OUTER JOIN equivalent
+MySQL does not directly support FULL OUTER JOIN. LEFT JOIN and RIGHT JOIN with UNION ALL are used to display matching and unmatched records.
+
+Query 7 - LEFT JOIN
+Used to identify shipments that do not have any delivery events.
+
+Query 8 - LEFT JOIN
+Used to find customers who have not made any shipments.
+
+Query 9 - LEFT JOIN
+Used to display all carriers and their shipment counts, including carriers with zero shipments.
+
+Query 10 - LEFT JOIN
+Used to display shipments with their latest delivery event. Shipments without delivery events are also included.
+
+
+2. SUBQUERY CHOICES
+
+IN:
+Used to find customers whose shipments cover every hub.
+
+EXISTS:
+Used to check whether a customer has shipped to every hub.
+
+ANY:
+Used to compare a carrier's average delay with the overall average delay.
+
+ALL:
+Used for the same comparison with the overall average delay. Since the subquery returns one value, ANY and ALL give the same result here.
+
+
+3. SUBQUERY AND JOIN COMPARISON
+
+Query 1:
+The subquery finds customers who have at least one shipment. The JOIN version combines customers and shipments directly.
+
+Query 2:
+The subquery finds carriers who have shipments. The JOIN version connects the carriers and shipments tables directly.
+
+A JOIN is easier to read when information from multiple tables is needed. A subquery is useful when a table is mainly used for filtering records.
+
+
+4. NESTED SUBQUERY
+
+The nested subquery finds the second-highest shipping cost for each hub.
+
+The inner query finds the highest shipping cost for a hub. The outer query finds the maximum cost that is less than that highest value.
+
+
+5. MONGODB LOOKUP
+
+Pipeline 1:
+Combines shipment documents with their delivery events.
+
+Pipeline 2:
+Combines customer documents with their shipment details.
+
+Pipeline 3:
+Combines carrier documents with shipment details and calculates the average delivery delay.
+
+EMBEDDING VS LOOKUP
+
+Embedding is better when related data is frequently accessed together and does not need to be maintained separately.
+
+$lookup is better when related information is stored in separate collections, especially when the data is large or shared by multiple documents.
