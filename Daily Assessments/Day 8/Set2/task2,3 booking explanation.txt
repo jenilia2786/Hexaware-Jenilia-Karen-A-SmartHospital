@@ -1,0 +1,34 @@
+Airline Seat Booking – Explanation
+
+1. Simultaneous Booking Behaviour
+
+In the airline booking system, two customers may try to book the same seat at the same time.
+
+To avoid duplicate bookings, MySQL transactions and row-level locking are used.
+
+READ COMMITTED
+
+Under READ COMMITTED isolation, a transaction can read only committed changes.
+
+When Session 1 locks a seat using SELECT FOR UPDATE, Session 2 has to wait until Session 1 completes its transaction.
+
+After Session 1 commits the booking, Session 2 reads the updated seat status and finds that the seat is already booked.
+
+Observation: Only one customer gets the seat. The second booking is not allowed.
+
+SERIALIZABLE
+
+SERIALIZABLE is a stricter isolation level that prevents conflicting transactions from producing inconsistent results.
+
+When two customers try to book the same seat, the transactions are executed in a way that prevents both customers from successfully booking it.
+
+Observation: Only one booking is completed, while the other transaction waits or may receive a transaction conflict.
+
+2. Difference Between RANK() and DENSE_RANK()
+
+RANK() and DENSE_RANK() are window functions used to rank passengers based on their ticket fares.
+- RANK() assigns the same rank to passengers with equal fares but skips the next rank.
+- DENSE_RANK() assigns the same rank to equal fares without skipping the next rank.
+For example, if two passengers have the same fare, both receive rank 2 using both functions. The next passenger receives rank 4 using RANK() and rank 3 using DENSE_RANK().
+
+Both functions help compare passenger fares within each flight.
