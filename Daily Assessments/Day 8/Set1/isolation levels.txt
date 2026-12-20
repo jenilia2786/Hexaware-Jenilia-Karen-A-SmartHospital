@@ -1,0 +1,82 @@
+Task 5: Explanation of READ COMMITTED and SNAPSHOT Isolation
+
+1. READ COMMITTED
+
+READ COMMITTED is an isolation level where a transaction can read only committed data from other transactions.
+
+If another transaction updates and commits a record, the next SELECT statement can see the updated value.
+
+Session 1:
+SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+START TRANSACTION;
+
+SELECT balance FROM accounts
+WHERE account_id = 101;
+
+-- Run the SELECT again after Session 2 commits
+
+SELECT balance FROM accounts
+WHERE account_id = 101;
+
+COMMIT;
+Session 2:
+START TRANSACTION;
+
+UPDATE accounts
+SET balance = balance - 200
+WHERE account_id = 101;
+
+COMMIT;
+Observation: Session 1 sees the updated balance when it executes the second SELECT because Session 2 has committed its changes.
+
+2. SNAPSHOT Isolation
+
+Snapshot isolation allows a transaction to read data from a consistent snapshot of the database.
+
+In MySQL InnoDB, this behaviour can be demonstrated using REPEATABLE READ with a consistent snapshot.
+
+Session 1:
+SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+
+START TRANSACTION WITH CONSISTENT SNAPSHOT;
+
+SELECT balance FROM accounts
+WHERE account_id = 101;
+
+-- Run the SELECT again after Session 2 commits
+
+SELECT balance FROM accounts
+WHERE account_id = 101;
+
+COMMIT;
+Session 2:
+START TRANSACTION;
+
+UPDATE accounts
+SET balance = balance - 200
+WHERE account_id = 101;
+
+COMMIT;
+Observation: Session 1 continues to see the original balance in its consistent snapshot, even after Session 2 commits the update.
+
+3. MongoDB Multi-document Transaction
+
+MongoDB supports multi-document transactions using sessions and the withTransaction() method.
+
+For the bank transfer, the transaction performs the following operations:
+1. Checks the sender and receiver accounts.
+2. Deducts money from the sender.
+3. Adds money to the receiver.
+4. Inserts transaction records.
+If any operation fails, the transaction is aborted and all changes are rolled back.
+
+4. Cost of MongoDB Transactions
+
+Multi-document transactions have additional overhead compared to single-document updates.
+- They consume more memory and processing resources.
+- They can increase execution time and latency.
+- They require transaction coordination and additional consistency checks.
+- They may need retries when write conflicts occur.
+- They require a replica set or sharded cluster for transaction support.
+Therefore, single-document atomic updates should be preferred whenever possible. Multi-document transactions are useful when multiple documents must be updated together to maintain data consistency.
