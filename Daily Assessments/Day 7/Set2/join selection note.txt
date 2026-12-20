@@ -1,0 +1,74 @@
+DAY 7 - SET 2 -BANK LOAN PORTFOLIO
+
+1. JOIN TYPES USED
+
+Query 1 - INNER JOIN
+Used to display loans overdue by more than three instalments along with customer and branch details.
+
+Query 2 - INNER JOIN
+Used to find customers who have loans in more than one branch.
+
+Query 3 - SELF JOIN CONCEPT
+The loan_guarantors table is connected with the loans table to identify guarantors who are also borrowers.
+
+Query 4 - LEFT JOIN
+Used to find branches that do not have any loans.
+
+Query 5 - INNER JOIN
+Used to combine loan, customer and branch details.
+
+Query 6 - LEFT JOIN
+Used to display all branches with their total loan amounts, including branches without loans.
+
+Query 7 - LEFT JOIN
+Used to find customers who do not have any loans.
+
+Query 8 - LEFT JOIN
+Used to display the total repayment amount for each loan, including loans without repayments.
+
+Query 9 - LEFT JOIN
+Used to find loans that do not have repayment records.
+
+Query 10 - LEFT JOIN
+Used to display the loan count and average interest rate for every branch.
+
+
+2. SUBQUERY CHOICES
+
+Correlated subquery:
+Used to compare each customer's total loan exposure in a branch with the average customer exposure in that same branch. The inner query refers to the outer query's branch ID.
+
+Uncorrelated subquery:
+Used to calculate branch averages separately and compare customer exposure with the corresponding branch average. The inner query does not depend on the outer query.
+
+
+3. EXISTS AND NOT EXISTS
+
+EXISTS:
+Checks whether a customer has at least one loan.
+
+NOT EXISTS:
+Checks whether the customer has no repayment record during the last 60 days.
+
+Both conditions are used to identify customers who have loans but have not made a recent repayment.
+
+
+4. NESTED SUBQUERY
+
+The inner query finds the highest loan amount in each branch.
+
+The next query calculates the average of those branch maximum amounts.
+
+The outer query displays branches whose highest loan amount is greater than that average.
+
+
+5. MONGODB LOOKUP
+
+Pipeline 1:
+Combines loan documents with customer details using $lookup.
+
+Pipeline 2:
+Combines loan documents with their repayment records.
+
+Pipeline 3:
+Finds the latest repayment for each loan by sorting repayment dates in descending order and selecting the first record.
