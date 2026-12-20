@@ -1,0 +1,32 @@
+Retail Inventory Reservation – Explanation
+
+1. MongoDB Transactions
+
+MongoDB transactions are required when multiple documents or collections need to be updated together to maintain data consistency.
+
+In the retail inventory system, a transaction is useful when placing an order involves:
+1. Decreasing the product stock.
+2. Creating a new order document.
+3. Inserting the order details into the order lines collection.
+If payment fails or stock is insufficient, the transaction can be aborted so that all related changes are rolled back.
+
+2. Single-document Atomic Updates
+
+MongoDB provides atomic updates for individual documents. This means an update to a single document is completed as one operation.
+
+For example, when updating the stock of a product, the $inc operator can be used to increase or decrease the stock quantity.
+
+The stock can be reduced using:
+db.products.updateOne(
+    { product_id: 1 },
+    { $inc: { stock: -2 } }
+);
+
+
+This operation updates the stock without requiring a multi-document transaction.
+
+3. Difference Between Both Approaches
+- Single-document atomic updates are suitable when only one product document needs to be updated.
+- Multi-document transactions are required when stock, order and order details must be updated together.
+- Transactions help maintain consistency when multiple operations depend on each other.
+Therefore, single-document updates are preferred for simple stock changes, while multi-document transactions are used when placing an order involving multiple documents.
