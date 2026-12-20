@@ -1,0 +1,90 @@
+DAY 7 - SET 3 - RETAIL RETURNS AND REFUNDS
+
+1. JOIN TYPES USED
+
+Query 1 - INNER JOIN
+Used to combine product sales and return details to calculate the return rate.
+
+Query 2 - INNER JOIN and LEFT JOIN concept
+Used to identify customers who have returns but no refund records.
+
+Query 3 - INNER JOIN
+Used to combine stores, returns and refunds to find the store with the highest refund value.
+
+Query 4 - SELF JOIN
+Used to connect the employees table with itself to display employees and their managers.
+
+Query 5 - INNER JOIN and LEFT JOIN
+Used to display return details along with product, customer and store information.
+
+Query 6 - LEFT JOIN
+Used to display all stores and their total refund amounts, including stores without refunds.
+
+Query 7 - LEFT JOIN
+Used to find products that have never been returned.
+
+Query 8 - LEFT JOIN
+Used to find returns that do not have customer feedback.
+
+Query 9 - INNER JOIN
+Used to combine refund details with their corresponding return information.
+
+Query 10 - LEFT JOIN
+Used to calculate the total refund amount received by each customer.
+
+
+2. IN AND NOT IN
+
+IN:
+Used to find customers who have made returns.
+
+NOT IN:
+Used to find customers who have not made returns.
+
+NULL problem:
+If the subquery used with NOT IN contains a NULL value, the comparison becomes UNKNOWN and the query may return no rows.
+
+NOT EXISTS:
+Used to correct this problem by checking whether a matching return record exists for each customer.
+
+
+3. ANY AND ALL
+
+ANY:
+Finds stores whose total refund amount is greater than at least one other store in the same region.
+
+ALL:
+Finds stores whose total refund amount is greater than every other store in the same region.
+
+ANY is used for comparison with at least one value, while ALL is used for comparison with every value.
+
+
+4. NESTED SUBQUERIES
+
+Query 1:
+Finds customers whose total refund amount is greater than the average refund amount of all customers.
+
+Query 2:
+Finds stores whose total refund amount is greater than the average refund amount of all stores.
+
+The inner queries calculate the individual customer and store totals. The outer queries compare those totals with the calculated average.
+
+
+5. MONGODB LOOKUP
+
+Pipeline 1:
+Combines return documents with their customer feedback using $lookup.
+
+Pipeline 2:
+Combines customer documents with their returns and feedback details.
+
+Pipeline 3:
+Combines store documents with return details, refund records and customer feedback.
+
+SQL JOIN VS MONGODB LOOKUP
+
+SQL JOIN combines records from related tables using matching columns.
+
+MongoDB $lookup combines documents from different collections using matching fields.
+
+Both are useful when related information is stored separately.
