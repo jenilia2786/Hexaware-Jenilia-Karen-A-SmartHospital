@@ -1,0 +1,122 @@
+[
+  {
+    "reviewId": "R001",
+    "sku": "SKU001",
+    "customerId": "C001",
+    "rating": {
+      "$numberInt": "5"
+    },
+    "reviewText": "Works well",
+    "createdAt": {
+      "$date": "2026-10-01T00:00:00Z"
+    }
+  },
+  {
+    "reviewId": "R002",
+    "sku": "SKU002",
+    "customerId": "C002",
+    "rating": {
+      "$numberInt": "4"
+    },
+    "reviewText": "Bright light",
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    }
+  },
+  {
+    "reviewId": "R003",
+    "sku": "SKU003",
+    "customerId": "C003",
+    "rating": {
+      "$numberInt": "5"
+    },
+    "reviewText": "Keeps water cool",
+    "createdAt": {
+      "$date": "2026-10-03T00:00:00Z"
+    }
+  },
+  {
+    "reviewId": "R004",
+    "sku": "SKU004",
+    "customerId": "C004",
+    "rating": {
+      "$numberInt": "4"
+    },
+    "reviewText": "Helpful book",
+    "createdAt": {
+      "$date": "2026-10-04T00:00:00Z"
+    }
+  },
+  {
+    "reviewId": "R005",
+    "sku": "SKU005",
+    "customerId": "C005",
+    "rating": {
+      "$numberInt": "3"
+    },
+    "reviewText": "Good grip",
+    "createdAt": {
+      "$date": "2026-10-05T00:00:00Z"
+    }
+  },
+  {
+    "reviewId": "R006",
+    "sku": "SKU006",
+    "customerId": "C006",
+    "rating": {
+      "$numberInt": "5"
+    },
+    "reviewText": "Fun toy",
+    "createdAt": {
+      "$date": "2026-10-06T00:00:00Z"
+    }
+  },
+  {
+    "reviewId": "R007",
+    "sku": "SKU007",
+    "customerId": "C007",
+    "rating": {
+      "$numberInt": "4"
+    },
+    "reviewText": "Gentle product",
+    "createdAt": {
+      "$date": "2026-10-07T00:00:00Z"
+    }
+  },
+  {
+    "reviewId": "R008",
+    "sku": "SKU008",
+    "customerId": "C008",
+    "rating": {
+      "$numberInt": "5"
+    },
+    "reviewText": "Good quality",
+    "createdAt": {
+      "$date": "2026-10-08T00:00:00Z"
+    }
+  },
+  {
+    "reviewId": "R009",
+    "sku": "SKU009",
+    "customerId": "C009",
+    "rating": {
+      "$numberInt": "4"
+    },
+    "reviewText": "Comfortable",
+    "createdAt": {
+      "$date": "2026-10-09T00:00:00Z"
+    }
+  },
+  {
+    "reviewId": "R010",
+    "sku": "SKU010",
+    "customerId": "C010",
+    "rating": {
+      "$numberInt": "3"
+    },
+    "reviewText": "Decent value",
+    "createdAt": {
+      "$date": "2026-10-10T00:00:00Z"
+    }
+  }
+]
