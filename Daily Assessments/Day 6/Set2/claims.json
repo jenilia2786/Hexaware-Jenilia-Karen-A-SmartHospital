@@ -1,0 +1,102 @@
+[
+  {
+    "claimId": "CL001",
+    "policyId": "POL001",
+    "claimStatus": "Approved",
+    "claimAmount": 25000,
+    "claimDate": {
+      "$date": "2026-10-03T00:00:00Z"
+    },
+    "settlementDate": {
+      "$date": "2026-10-10T00:00:00Z"
+    },
+    "damageCategory": "Vehicle"
+  },
+  {
+    "claimId": "CL002",
+    "policyId": "POL002",
+    "claimStatus": "Pending",
+    "claimAmount": 12000,
+    "claimDate": {
+      "$date": "2026-10-08T00:00:00Z"
+    },
+    "settlementDate": null,
+    "damageCategory": "Property"
+  },
+  {
+    "claimId": "CL003",
+    "policyId": "POL003",
+    "claimStatus": "Approved",
+    "claimAmount": 18000,
+    "claimDate": {
+      "$date": "2026-10-12T00:00:00Z"
+    },
+    "settlementDate": {
+      "$date": "2026-10-20T00:00:00Z"
+    },
+    "damageCategory": "Vehicle"
+  },
+  {
+    "claimId": "CL004",
+    "policyId": "POL004",
+    "claimStatus": "Rejected",
+    "claimAmount": 8000,
+    "claimDate": {
+      "$date": "2026-11-02T00:00:00Z"
+    },
+    "settlementDate": {
+      "$date": "2026-11-06T00:00:00Z"
+    },
+    "damageCategory": "Health"
+  },
+  {
+    "claimId": "CL005",
+    "policyId": "POL005",
+    "claimStatus": "Approved",
+    "claimAmount": 32000,
+    "claimDate": {
+      "$date": "2026-11-10T00:00:00Z"
+    },
+    "settlementDate": {
+      "$date": "2026-11-25T00:00:00Z"
+    },
+    "damageCategory": "Property"
+  },
+  {
+    "claimId": "CL006",
+    "policyId": "POL006",
+    "claimStatus": "Pending",
+    "claimAmount": 15000,
+    "claimDate": {
+      "$date": "2026-11-18T00:00:00Z"
+    },
+    "settlementDate": null,
+    "damageCategory": "Vehicle"
+  },
+  {
+    "claimId": "CL007",
+    "policyId": "POL007",
+    "claimStatus": "Approved",
+    "claimAmount": 22000,
+    "claimDate": {
+      "$date": "2026-12-01T00:00:00Z"
+    },
+    "settlementDate": {
+      "$date": "2026-12-12T00:00:00Z"
+    },
+    "damageCategory": "Health"
+  },
+  {
+    "claimId": "CL008",
+    "policyId": "POL008",
+    "claimStatus": "Rejected",
+    "claimAmount": 6000,
+    "claimDate": {
+      "$date": "2026-12-05T00:00:00Z"
+    },
+    "settlementDate": {
+      "$date": "2026-12-09T00:00:00Z"
+    },
+    "damageCategory": "Property"
+  }
+]
