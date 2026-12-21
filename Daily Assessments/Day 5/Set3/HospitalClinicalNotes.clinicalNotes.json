@@ -1,0 +1,45 @@
+[
+  {
+    "noteId": "N001",
+    "patientId": "P001",
+    "diagnosis": "Hypertension",
+    "createdAt": {
+      "$date": "2026-10-01T00:00:00Z"
+    },
+    "observations": {
+      "bloodPressure": "140/90",
+      "pulse": {
+        "$numberInt": "82"
+      }
+    },
+    "followUp": {
+      "required": true,
+      "date": {
+        "$date": "2026-10-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "noteId": "N002",
+    "patientId": "P002",
+    "diagnosis": "Migraine",
+    "createdAt": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "observations": {
+      "painScale": {
+        "$numberInt": "6"
+      },
+      "triggers": [
+        "stress",
+        "lack of sleep"
+      ]
+    },
+    "attachments": [
+      "scan-001.png"
+    ],
+    "followUp": {
+      "required": false
+    }
+  }
+]
