@@ -1,0 +1,160 @@
+[
+  {
+    "orderId": 1,
+    "customerId": "C001",
+    "city": "Chennai",
+    "orderDate": {
+      "$date": "2026-10-05T00:00:00Z"
+    },
+    "items": [
+      {
+        "productId": "P001",
+        "productName": "Laptop Pro",
+        "quantity": 1,
+        "unitPrice": 60000
+      },
+      {
+        "productId": "P002",
+        "productName": "Wireless Mouse",
+        "quantity": 2,
+        "unitPrice": 1000
+      }
+    ]
+  },
+  {
+    "orderId": 2,
+    "customerId": "C001",
+    "city": "Chennai",
+    "orderDate": {
+      "$date": "2026-10-18T00:00:00Z"
+    },
+    "items": [
+      {
+        "productId": "P003",
+        "productName": "Office Chair",
+        "quantity": 1,
+        "unitPrice": 8000
+      },
+      {
+        "productId": "P004",
+        "productName": "Mechanical Keyboard",
+        "quantity": 1,
+        "unitPrice": 3000
+      }
+    ]
+  },
+  {
+    "orderId": 3,
+    "customerId": "C001",
+    "city": "Chennai",
+    "orderDate": {
+      "$date": "2026-11-02T00:00:00Z"
+    },
+    "items": [
+      {
+        "productId": "P005",
+        "productName": "Coffee Maker",
+        "quantity": 2,
+        "unitPrice": 4000
+      }
+    ]
+  },
+  {
+    "orderId": 4,
+    "customerId": "C001",
+    "city": "Chennai",
+    "orderDate": {
+      "$date": "2026-12-01T00:00:00Z"
+    },
+    "items": [
+      {
+        "productId": "P002",
+        "productName": "Wireless Mouse",
+        "quantity": 3,
+        "unitPrice": 1000
+      }
+    ]
+  },
+  {
+    "orderId": 5,
+    "customerId": "C002",
+    "city": "Bengaluru",
+    "orderDate": {
+      "$date": "2026-10-18T00:00:00Z"
+    },
+    "items": [
+      {
+        "productId": "P001",
+        "productName": "Laptop Pro",
+        "quantity": 1,
+        "unitPrice": 60000
+      },
+      {
+        "productId": "P006",
+        "productName": "Standing Desk",
+        "quantity": 1,
+        "unitPrice": 15000
+      }
+    ]
+  },
+  {
+    "orderId": 6,
+    "customerId": "C002",
+    "city": "Bengaluru",
+    "orderDate": {
+      "$date": "2026-11-15T00:00:00Z"
+    },
+    "items": [
+      {
+        "productId": "P003",
+        "productName": "Office Chair",
+        "quantity": 2,
+        "unitPrice": 8000
+      }
+    ]
+  },
+  {
+    "orderId": 7,
+    "customerId": "C003",
+    "city": "Chennai",
+    "orderDate": {
+      "$date": "2026-12-05T00:00:00Z"
+    },
+    "items": [
+      {
+        "productId": "P004",
+        "productName": "Mechanical Keyboard",
+        "quantity": 2,
+        "unitPrice": 3000
+      },
+      {
+        "productId": "P005",
+        "productName": "Coffee Maker",
+        "quantity": 1,
+        "unitPrice": 4000
+      }
+    ]
+  },
+  {
+    "orderId": 8,
+    "customerId": "C004",
+    "city": "Madurai",
+    "orderDate": {
+      "$date": "2026-11-21T00:00:00Z"
+    },
+    "items": [
+      {
+        "productId": "P002",
+        "productName": "Wireless Mouse",
+        "quantity": 1,
+        "unitPrice": 1000
+      },
+      {
+        "productId": "P006",
+        "productName": "Standing Desk",
+        "quantity": 1,
+        "unitPrice": 15000
+      }
+    ]
+  }
+]
