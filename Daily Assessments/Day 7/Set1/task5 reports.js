@@ -1,4 +1,4 @@
-const database = db.getSiblingDB("logisticsDB");
+const database = db.getSiblingDB("logistics_db");
 
 // Sample data
 if (database.customers.countDocuments() === 0) {
