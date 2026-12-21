@@ -1,0 +1,112 @@
+[
+  {
+    "usageId": "U001",
+    "subscriberId": "SUB001",
+    "usageDate": {
+      "$date": "2026-10-01T08:15:00Z"
+    },
+    "callMinutes": 12,
+    "dataUsedMb": 450,
+    "sessionLengthMinutes": 18,
+    "cellTower": "TOWER-A"
+  },
+  {
+    "usageId": "U002",
+    "subscriberId": "SUB002",
+    "usageDate": {
+      "$date": "2026-10-01T08:40:00Z"
+    },
+    "callMinutes": 8,
+    "dataUsedMb": 300,
+    "sessionLengthMinutes": 12,
+    "cellTower": "TOWER-B"
+  },
+  {
+    "usageId": "U003",
+    "subscriberId": "SUB001",
+    "usageDate": {
+      "$date": "2026-10-01T09:20:00Z"
+    },
+    "callMinutes": 20,
+    "dataUsedMb": 700,
+    "sessionLengthMinutes": 25,
+    "cellTower": "TOWER-A"
+  },
+  {
+    "usageId": "U004",
+    "subscriberId": "SUB003",
+    "usageDate": {
+      "$date": "2026-10-02T10:05:00Z"
+    },
+    "callMinutes": 5,
+    "dataUsedMb": 150,
+    "sessionLengthMinutes": 8,
+    "cellTower": "TOWER-C"
+  },
+  {
+    "usageId": "U005",
+    "subscriberId": "SUB004",
+    "usageDate": {
+      "$date": "2026-10-02T10:35:00Z"
+    },
+    "callMinutes": 15,
+    "dataUsedMb": 900,
+    "sessionLengthMinutes": 22,
+    "cellTower": "TOWER-A"
+  },
+  {
+    "usageId": "U006",
+    "subscriberId": "SUB002",
+    "usageDate": {
+      "$date": "2026-10-03T11:10:00Z"
+    },
+    "callMinutes": 10,
+    "dataUsedMb": 500,
+    "sessionLengthMinutes": 16,
+    "cellTower": "TOWER-B"
+  },
+  {
+    "usageId": "U007",
+    "subscriberId": "SUB005",
+    "usageDate": {
+      "$date": "2026-10-03T11:45:00Z"
+    },
+    "callMinutes": 25,
+    "dataUsedMb": 1200,
+    "sessionLengthMinutes": 30,
+    "cellTower": "TOWER-D"
+  },
+  {
+    "usageId": "U008",
+    "subscriberId": "SUB001",
+    "usageDate": {
+      "$date": "2026-10-04T14:05:00Z"
+    },
+    "callMinutes": 18,
+    "dataUsedMb": 650,
+    "sessionLengthMinutes": 21,
+    "cellTower": "TOWER-A"
+  },
+  {
+    "usageId": "U009",
+    "subscriberId": "SUB003",
+    "usageDate": {
+      "$date": "2026-10-04T14:25:00Z"
+    },
+    "callMinutes": 7,
+    "dataUsedMb": 250,
+    "sessionLengthMinutes": 10,
+    "cellTower": "TOWER-C"
+  },
+  {
+    "usageId": "U010",
+    "subscriberId": "SUB004",
+    "usageDate": {
+      "$date": "2026-10-05T17:15:00Z"
+    },
+    "callMinutes": 22,
+    "dataUsedMb": 1000,
+    "sessionLengthMinutes": 28,
+    "cellTower": "TOWER-A"
+  }
+]
