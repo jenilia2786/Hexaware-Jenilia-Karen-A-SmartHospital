@@ -1,83 +1,73 @@
+const database = db.getSiblingDB("bank_db");
 
-// Task 5: Bank funds transfer using MongoDB transaction
+// Create sample accounts only when they do not already exist.
+database.accounts.updateOne(
+    { account_id: 101 },
+    { $setOnInsert: { account_id: 101, account_holder: "Arun", balance: 10000, status: "ACTIVE" } },
+    { upsert: true }
+);
+
+database.accounts.updateOne(
+    { account_id: 102 },
+    { $setOnInsert: { account_id: 102, account_holder: "Priya", balance: 5000, status: "ACTIVE" } },
+    { upsert: true }
+);
 
 const session = db.getMongo().startSession();
-
-const bankDB = session.getDatabase("bank_db");
+const sessionDB = session.getDatabase("bank_db");
 
 try {
     session.withTransaction(() => {
+        const sender = sessionDB.accounts.findOne({ account_id: 101, status: "ACTIVE" });
+        const receiver = sessionDB.accounts.findOne({ account_id: 102, status: "ACTIVE" });
 
-        const fromAccount = bankDB.accounts.findOne({
-            account_id: 101
-        });
-
-        const toAccount = bankDB.accounts.findOne({
-            account_id: 102
-        });
-
-        const amount = 1000;
-
-        if (!fromAccount || !toAccount) {
-            throw new Error("Account not found");
+        if (!sender || !receiver) {
+            throw new Error("Account not found or inactive");
         }
 
-        if (fromAccount.status !== "ACTIVE" ||
-            toAccount.status !== "ACTIVE") {
-            throw new Error("Account is inactive");
-        }
-
-        if (fromAccount.balance < amount) {
+        if (sender.balance < 1000) {
             throw new Error("Insufficient balance");
         }
 
-        bankDB.accounts.updateOne(
-            {
-                account_id: 101,
-                balance: { $gte: amount },
-                status: "ACTIVE"
-            },
-            {
-                $inc: { balance: -amount }
-            }
+        const debit = sessionDB.accounts.updateOne(
+            { account_id: 101, balance: { $gte: 1000 }, status: "ACTIVE" },
+            { $inc: { balance: -1000 } }
         );
 
-        bankDB.accounts.updateOne(
-            {
-                account_id: 102,
-                status: "ACTIVE"
-            },
-            {
-                $inc: { balance: amount }
-            }
+        if (debit.modifiedCount !== 1) {
+            throw new Error("Debit failed");
+        }
+
+        const credit = sessionDB.accounts.updateOne(
+            { account_id: 102, status: "ACTIVE" },
+            { $inc: { balance: 1000 } }
         );
 
-        bankDB.transactions.insertMany([
-            {
-                account_id: 101,
-                type: "DEBIT",
-                amount: amount,
-                date: new Date()
-            },
-            {
-                account_id: 102,
-                type: "CREDIT",
-                amount: amount,
-                date: new Date()
-            }
+        if (credit.modifiedCount !== 1) {
+            throw new Error("Credit failed");
+        }
+
+        sessionDB.transactions.insertMany([
+            { account_id: 101, type: "DEBIT", amount: 1000, date: new Date() },
+            { account_id: 102, type: "CREDIT", amount: 1000, date: new Date() }
         ]);
-
-    }, {
-        readConcern: { level: "snapshot" },
-        writeConcern: { w: "majority" }
     });
 
     print("Transfer completed successfully");
-
-}
-catch (error) {
+} catch (error) {
     print("Transfer failed: " + error.message);
-}
-finally {
+} finally {
     session.endSession();
 }
+
+print("Updated account balances");
+database.accounts.find(
+    { account_id: { $in: [101, 102] } },
+    { _id: 0 }
+).forEach(printjson);
+
+print("Transaction records");
+database.transactions.find(
+    { account_id: { $in: [101, 102] } },
+    { _id: 0 }
+).sort({ date: -1 }).limit(4).forEach(printjson);
