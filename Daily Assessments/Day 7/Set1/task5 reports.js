@@ -1,52 +1,83 @@
+const database = db.getSiblingDB("logisticsDB");
 
-// Task 5: MongoDB $lookup pipelines
+// Sample data
+if (database.customers.countDocuments() === 0) {
+    database.customers.insertMany([
+        { customer_id: 1, customer_name: "Arun Traders" },
+        { customer_id: 2, customer_name: "Priya Stores" },
+        { customer_id: 3, customer_name: "Kumar Exports" }
+    ]);
+}
 
-// Query 1: Shipments with delivery events
+if (database.carriers.countDocuments() === 0) {
+    database.carriers.insertMany([
+        { carrier_id: 1, carrier_name: "BlueDart Express", service_tier: "Air" },
+        { carrier_id: 2, carrier_name: "SwiftFreight", service_tier: "Surface" },
+        { carrier_id: 3, carrier_name: "MetroCargo", service_tier: "Express" }
+    ]);
+}
 
-db.shipments.aggregate([
+if (database.shipments.countDocuments() === 0) {
+    database.shipments.insertMany([
+        {
+            shipment_id: 101, customer_id: 1, carrier_id: 1,
+            origin_hub_id: 1, destination_hub_id: 2, employee_id: 101,
+            shipping_cost: 1500, ship_date: new Date("2026-12-01"),
+            expected_delivery: new Date("2026-12-04"),
+            actual_delivery: new Date("2026-12-07")
+        },
+        {
+            shipment_id: 102, customer_id: 2, carrier_id: 2,
+            origin_hub_id: 2, destination_hub_id: 3, employee_id: 102,
+            shipping_cost: 900, ship_date: new Date("2026-12-02"),
+            expected_delivery: new Date("2026-12-05"),
+            actual_delivery: new Date("2026-12-06")
+        },
+        {
+            shipment_id: 103, customer_id: 3, carrier_id: 3,
+            origin_hub_id: 1, destination_hub_id: 3, employee_id: 103,
+            shipping_cost: 2000, ship_date: new Date("2026-12-03"),
+            expected_delivery: new Date("2026-12-06"),
+            actual_delivery: new Date("2026-12-10")
+        }
+    ]);
+}
+
+if (database.delivery_events.countDocuments() === 0) {
+    database.delivery_events.insertMany([
+        { event_id: 1, shipment_id: 101, event_type: "Dispatched", event_time: new Date("2026-12-01") },
+        { event_id: 2, shipment_id: 101, event_type: "Delivered", event_time: new Date("2026-12-07") },
+        { event_id: 3, shipment_id: 102, event_type: "Delivered", event_time: new Date("2026-12-06") },
+        { event_id: 4, shipment_id: 103, event_type: "Delivered", event_time: new Date("2026-12-10") }
+    ]);
+}
+
+print("Query 1: Shipments with delivery events");
+database.shipments.aggregate([
     {
         $lookup: {
             from: "delivery_events",
             localField: "shipment_id",
             foreignField: "shipment_id",
-            as: "delivery_events"
-        }
-    },
-    {
-        $project: {
-            shipment_id: 1,
-            customer_id: 1,
-            carrier_id: 1,
-            delivery_events: 1
+            as: "delivery_details"
         }
     }
-]);
+]).forEach(printjson);
 
-
-// Query 2: Customers with their shipments
-
-db.customers.aggregate([
+print("Query 2: Customers with their shipments");
+database.customers.aggregate([
     {
         $lookup: {
             from: "shipments",
             localField: "customer_id",
             foreignField: "customer_id",
-            as: "shipments"
-        }
-    },
-    {
-        $project: {
-            customer_id: 1,
-            customer_name: 1,
-            shipments: 1
+            as: "shipment_details"
         }
     }
-]);
+]).forEach(printjson);
 
-
-// Query 3: Carriers with delay statistics
-
-db.carriers.aggregate([
+print("Query 3: Average delivery delay for each carrier");
+database.carriers.aggregate([
     {
         $lookup: {
             from: "shipments",
@@ -55,9 +86,7 @@ db.carriers.aggregate([
             as: "shipments"
         }
     },
-    {
-        $unwind: "$shipments"
-    },
+    { $unwind: "$shipments" },
     {
         $match: {
             "shipments.actual_delivery": { $ne: null },
@@ -68,29 +97,14 @@ db.carriers.aggregate([
         $group: {
             _id: "$carrier_id",
             carrier_name: { $first: "$carrier_name" },
-            total_shipments: { $sum: 1 },
-            average_delay: {
+            average_delay_days: {
                 $avg: {
                     $divide: [
-                        {
-                            $subtract: [
-                                "$shipments.actual_delivery",
-                                "$shipments.expected_delivery"
-                            ]
-                        },
+                        { $subtract: ["$shipments.actual_delivery", "$shipments.expected_delivery"] },
                         86400000
                     ]
                 }
             }
         }
-    },
-    {
-        $project: {
-            _id: 0,
-            carrier_id: "$_id",
-            carrier_name: 1,
-            total_shipments: 1,
-            average_delay: 1
-        }
     }
-]);
+]).forEach(printjson);
